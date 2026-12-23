@@ -60,6 +60,14 @@ the app to look around. Nothing is saved.
      --dart-define=ANYTHINK_API_URL=https://api.my.anythink.cloud
    ```
 
+The `notes` entity from step 2, in the Anythink dashboard:
+
+<img src="docs/data-model.png" alt="The notes entity with its six fields and row-level security enabled" width="700">
+
+The **Standard User** role from step 3:
+
+<img src="docs/permissions.png" alt="The Standard User role with read, create, update and delete ticked for notes" width="700">
+
 The project ID is not a secret. The app holds no API key: each request runs as
 the signed-in user, and row-level security limits them to their own notes.
 
