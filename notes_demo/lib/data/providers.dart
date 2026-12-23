@@ -57,13 +57,18 @@ class NotesController extends AsyncNotifier<NotesState> {
     );
   }
 
+  /// A filter cannot hold a comma, so this looks for the longest part.
+  static String _searchTerm(String search) => search
+      .split(',')
+      .map((part) => part.trim())
+      .reduce((a, b) => b.length > a.length ? b : a);
+
   Future<AnythinkPage<Note>> _fetch(String search, int page) => ref
       .read(notesProvider)
       .list(
         where: [
-          // A filter cannot hold a comma, so each part must match by itself.
-          for (final part in search.split(','))
-            if (part.trim().isNotEmpty) Filter.contains('title', part.trim()),
+          if (_searchTerm(search) case final term when term.isNotEmpty)
+            Filter.contains('title', term),
         ],
         page: page,
         pageSize: _pageSize,

@@ -162,6 +162,8 @@ void main() {
       final other = newClient();
       await signUp(other, 'b@example.com');
       expect((await notes(other).list()).totalItems, 0);
+      await notes(other).delete(1);
+      expect((await notes(client).list()).totalItems, 1);
     });
   });
 
@@ -264,6 +266,16 @@ void main() {
       expect(
         Filter.gt('f', DateTime.utc(2026, 1, 2, 3, 4, 5, 6)).expression,
         'GT:2026-01-02T03:04:05Z',
+      );
+    });
+
+    test('only comparisons can share a field', () {
+      expect(
+        () => Filter.toQuery([
+          Filter.contains('f', 'a'),
+          Filter.contains('f', 'b'),
+        ]),
+        throwsArgumentError,
       );
     });
 

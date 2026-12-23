@@ -149,6 +149,8 @@ final class FakeAnythinkServer {
   ) {
     final record = _records[entity]?[id];
     if (record == null || _owners['$entity/$id'] != userId) {
+      // The live API answers 204 here and deletes nothing.
+      if (method == 'DELETE') return http.Response('', 204);
       return _json(404, {'title': 'Not Found', 'traceId': 'trace-404'});
     }
     switch (method) {

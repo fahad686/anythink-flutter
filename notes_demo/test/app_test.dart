@@ -119,13 +119,13 @@ void main() {
 
   testWidgets('search narrows the list, also with a comma', (tester) async {
     await client.auth.signIn(email: 'ada@example.com', password: 'Str0ng!pass');
-    await addNote('Milk and eggs');
+    await addNote('Coffee, sugar');
     await addNote('Milk only');
     await start(tester);
-    await tester.enterText(find.byType(TextField), 'milk, eggs');
+    await tester.enterText(find.byType(TextField), 'coffee, su');
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pumpAndSettle();
-    expect(find.text('Milk and eggs'), findsOneWidget);
+    expect(find.text('Coffee, sugar'), findsOneWidget);
     expect(find.text('Milk only'), findsNothing);
   });
 

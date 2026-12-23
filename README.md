@@ -58,4 +58,12 @@ the signed-in user, and row-level security limits them to their own notes.
 ```
 
 The tests run against `FakeAnythinkServer`, which follows the public API docs.
-They do not call the real service.
+They do not call the real service. To check the package against your own project,
+set up as above, run:
+
+```bash
+cd packages/anythink_client
+dart run tool/live_check.dart PROJECT_ID API_URL
+```
+
+This registers two throwaway users, which stay in the project.

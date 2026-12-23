@@ -76,6 +76,9 @@ final class AnythinkEntity<T> {
       _auth.sendAuthorized('PUT', [..._path, '$id'], body: values);
 
   /// Deletes a record permanently.
+  ///
+  /// The API also reports success for a record that does not exist or that the
+  /// user cannot see. Nothing is deleted then.
   Future<void> delete(int id) =>
       _auth.sendAuthorized('DELETE', [..._path, '$id']);
 }
