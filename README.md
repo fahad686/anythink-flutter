@@ -11,7 +11,20 @@ shows what a Dart package for that could look like, with an app that uses it.
 
 This is an independent project. It is not made or endorsed by Anythink.
 
-<img src="docs/notes.png" alt="The notes list, with one pinned note" width="260">
+## See it run
+
+<img src="docs/demo.gif" alt="Creating an account, writing three notes, pinning one and searching" width="300">
+
+[Watch it as a video](docs/demo.mp4) (29 seconds). It shows the web build on
+the in-memory server described below.
+
+| Sign in | Create an account | Write a note |
+| --- | --- | --- |
+| <img src="docs/sign-in.png" alt="The sign-in screen" width="240"> | <img src="docs/register.png" alt="The form for a new account" width="240"> | <img src="docs/editor.png" alt="The note editor" width="240"> |
+
+| Notes, with one pinned | Search |
+| --- | --- |
+| <img src="docs/notes.png" alt="The notes list, with one pinned note" width="240"> | <img src="docs/search.png" alt="Search results for the word read" width="240"> |
 
 ## Try it without an account
 
