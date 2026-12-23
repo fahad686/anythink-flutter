@@ -1,0 +1,24 @@
+name: notes_demo
+description: A notes app on Anythink, built with anythink_client.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  anythink_client:
+    path: ../packages/anythink_client
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.0.0
+  flutter_secure_storage: ^11.0.0
+  material_ui: ^1.14.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

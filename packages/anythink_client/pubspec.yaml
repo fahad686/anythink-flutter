@@ -1,0 +1,15 @@
+name: anythink_client
+description: An unofficial, typed Dart client for the Anythink REST API, with sign-in, automatic session refresh, and record queries.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  http: ^1.5.0
+  meta: ^1.16.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.26.0
